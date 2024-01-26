@@ -36,7 +36,7 @@ graph TD;
 }
 ```
 
-```
+``` mermaid
 sequenceDiagram
     participant U as User
     participant C as Client
@@ -51,4 +51,24 @@ sequenceDiagram
     A->>C: 6. アクセストークンとリフレッシュトークンを発行
     C->>R: 7. アクセストークンを使用してリソースへアクセス
     R->>C: 8. 要求されたリソースを返す
+```
+
+``` mermaid
+gantt
+  Completed task :crit, done,    t1, 2022-01-03, 3d
+  Active task    :      active,  t2, after t1,   3d
+  Future task    :               t3, after t2,   5d
+  Future task2   :                               3d
+```
+
+``` mermaid
+graph LR
+  いのき --> ボンバイエ
+  ボンバイエ --> いのき
+```
+
+``` mermaid
+sequenceDiagram
+  actor User
+  User ->> モニター: 暗証番号を入力
 ```
