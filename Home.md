@@ -72,3 +72,55 @@ sequenceDiagram
   actor User
   User ->> モニター: 暗証番号を入力
 ```
+
+``` mermaid
+graph TB
+    %% Pattern 1: Lightsail
+    subgraph "Pattern 1: Lightsail構成"
+        DNS1[Route 53] -->|DNS解決| LS1[Lightsail Instance]
+        LS1 -->|自動バックアップ| S3_1[(S3 Backup)]
+        ACM1[ACM証明書] -.->|SSL| LS1
+        CW1[CloudWatch] -.->|監視| LS1
+        subgraph Lightsail Instance
+            Web1[Laravel] --> DB1[(MySQL)]
+        end
+    end
+```
+
+``` mermaid
+graph TB
+    %% Pattern 2: EC2 + RDS
+    subgraph "Pattern 2: EC2 + RDS構成"
+        DNS2[Route 53] -->|DNS解決| ALB2[ALB]
+        ALB2 -->|転送| EC2_2[EC2 Instance]
+        EC2_2 -->|接続| RDS2[(RDS)]
+        ACM2[ACM証明書] -.->|SSL| ALB2
+        CW2[CloudWatch] -.->|監視| EC2_2
+        CW2 -.->|監視| RDS2
+        RDS2 -->|自動バックアップ| S3_2[(S3 Backup)]
+        subgraph VPC
+            subgraph "Public Subnet"
+                ALB2
+                EC2_2
+            end
+            subgraph "Private Subnet"
+                RDS2
+            end
+        end
+    end
+```
+
+``` mermaid
+graph TB
+    %% Pattern 3: Elastic Beanstalk
+    subgraph "Pattern 3: Elastic Beanstalk構成"
+        DNS3[Route 53] -->|DNS解決| EB3[Elastic Beanstalk Environment]
+        ACM3[ACM証明書] -.->|SSL| EB3
+        CW3[CloudWatch] -.->|監視| EB3
+        subgraph "Elastic Beanstalk"
+            ALB3[ALB] -->|転送| EC2_3[EC2 Instance]
+            EC2_3 -->|接続| RDS3[(RDS)]
+            RDS3 -->|自動バックアップ| S3_3[(S3 Backup)]
+        end
+    end
+```
